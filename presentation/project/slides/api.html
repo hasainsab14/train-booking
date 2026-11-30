@@ -1,0 +1,16 @@
+<section id="api" data-transition="fade">
+<p class="eyebrow">03 · How it works</p>
+<h2>Six clear API endpoints</h2>
+<table class="api rise">
+<tr class="head"><th style="width:12%">Method</th><th style="width:46%">Endpoint</th><th style="width:42%">Purpose</th></tr>
+<tr><td class="method">GET</td><td>/api/stations</td><td>List stations (English and Arabic)</td></tr>
+<tr><td class="method">GET</td><td>/api/trains/search</td><td>Find trains by route and date</td></tr>
+<tr><td class="method">GET</td><td>/api/trains/{id}/seats</td><td>Seat map with class prices</td></tr>
+<tr><td class="method">POST</td><td>/api/bookings</td><td>Book seats and get a PNR</td></tr>
+<tr><td class="method">GET</td><td>/api/bookings/{pnr}</td><td>Look up a booking</td></tr>
+<tr><td class="method">POST</td><td>/api/bookings/{pnr}/cancel</td><td>Cancel and release seats</td></tr>
+</table>
+<p class="note rise" style="--i:2">Interactive documentation is generated automatically, so the team can explore and try every endpoint in a browser.</p>
+<div class="footer"><p class="foot">Concept prototype · Not affiliated with Etihad Rail</p><p class="foot pg"></p></div>
+<aside>[12:00 – 13:00] One minute here. The backend exposes six endpoints, which is all the page needs: list stations, search trains, get a seat map, create a booking, look up a booking and cancel it. Looking up or cancelling requires both the PNR and the email used to book, so references can’t be guessed and abused. Because these are standard web APIs, the same backend could later power a mobile app, a kiosk or a partner integration. Interactive documentation is generated automatically at /docs. Transition: “Enough slides, let me show you the real thing.”</aside>
+</section>

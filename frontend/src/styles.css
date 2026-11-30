@@ -1,0 +1,157 @@
+/* Concept palette: charcoal, warm sand, deep red accent (brand-inspired, not official). */
+:root {
+  --bg: #f6f2ea;
+  --card: #fffdf8;
+  --text: #1f1f1f;
+  --muted: #6b645a;
+  --line: #e4dccd;
+  --brand: #a6192e;
+  --brand-ink: #fffdf8;
+  --ok: #1d7a4c;
+  --warn: #a35a00;
+  --danger: #b3261e;
+  --seat-free: #efe6d6;
+  --seat-taken: #d9d4cb;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151413;
+    --card: #201e1c;
+    --text: #efeae2;
+    --muted: #a8a096;
+    --line: #36322e;
+    --brand: #e0697a;
+    --brand-ink: #1a1514;
+    --ok: #5cc28c;
+    --warn: #e0a24a;
+    --danger: #f07a72;
+    --seat-free: #33302b;
+    --seat-taken: #262422;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }
+h2, h3 { margin: 0 0 14px; }
+h2 { font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+h3 { font-size: 1rem; }
+p { margin: 6px 0; }
+.muted { color: var(--muted); }
+
+.page { max-width: 1180px; margin: 0 auto; padding: 0 16px 48px; }
+.top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 20px 0; }
+.brand { font-weight: 800; font-size: 1.4rem; }
+.logo { margin-right: 4px; }
+.tag { color: var(--muted); font-size: 0.9rem; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+.main-col, .side-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.side-col { position: sticky; top: 16px; }
+@media (max-width: 880px) {
+  .layout { grid-template-columns: 1fr; }
+  .side-col { position: static; }
+}
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.step {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--brand); color: var(--brand-ink); font-size: 0.85rem;
+}
+
+label { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: var(--muted); }
+input, select {
+  font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 9px; padding: 10px 12px; min-width: 0;
+}
+input:focus, select:focus { outline: 2px solid var(--brand); outline-offset: -1px; }
+
+button { font: inherit; cursor: pointer; border-radius: 9px; border: 1px solid var(--line); padding: 10px 14px; background: var(--card); color: var(--text); }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+button.primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); font-weight: 600; }
+button.danger { background: var(--danger); color: #fff; border-color: var(--danger); font-weight: 600; }
+button.link { background: none; border: none; color: var(--brand); padding: 6px; }
+button.wide { width: 100%; margin-top: 10px; }
+
+/* Wraps onto more lines as the column narrows instead of overflowing. */
+.search-grid { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.search-grid label { flex: 1 1 170px; }
+.search-grid .primary { flex: 1 0 140px; }
+.swap { padding: 10px 12px; }
+
+.alert { background: color-mix(in srgb, var(--danger) 12%, var(--card)); border: 1px solid var(--danger); color: var(--danger); padding: 12px 14px; border-radius: 10px; }
+.alert.small { margin-top: 10px; font-size: 0.9rem; }
+
+.trains { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.train { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.train.active { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+.train-name { font-weight: 600; margin-bottom: 6px; }
+.times { display: flex; align-items: center; gap: 12px; font-size: 1.15rem; }
+.times .line { font-size: 0.8rem; color: var(--muted); border-bottom: 1px dashed var(--muted); padding: 0 10px 2px; }
+.train-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.fare { font-weight: 700; font-size: 1.1rem; }
+.avail { font-size: 0.85rem; }
+.avail.ok { color: var(--ok); }
+.avail.low { color: var(--warn); }
+
+.legend { display: flex; gap: 18px; font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.seat-key { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
+.seat-key.free, .seat.free { background: var(--seat-free); }
+.seat-key.mine, .seat.mine { background: var(--brand); color: var(--brand-ink); }
+.seat-key.taken, .seat.taken { background: var(--seat-taken); color: var(--muted); }
+
+.coaches { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 6px; }
+.coach { border: 1px solid var(--line); border-radius: 12px; padding: 12px; flex: 0 0 auto; }
+.coach-label { font-weight: 600; font-size: 0.85rem; margin-bottom: 10px; text-align: center; }
+/* 2 + aisle + 2: the second column is wider and its seat gets a right margin. */
+.seat-grid { display: grid; grid-template-columns: 38px 52px 38px 38px; gap: 6px; }
+.seat { padding: 0; height: 34px; font-size: 0.8rem; border: none; border-radius: 7px; }
+.seat.aisle { margin-right: 14px; }
+.seat.free:hover { outline: 2px solid var(--brand); }
+.seat.taken { text-decoration: line-through; }
+
+.pax-row { display: grid; grid-template-columns: 70px 1fr 90px auto; gap: 10px; align-items: center; margin-bottom: 10px; }
+@media (max-width: 560px) { .pax-row { grid-template-columns: 64px 1fr 70px; } .pax-row .link { grid-column: 1 / -1; justify-self: end; } }
+.seat-badge { background: var(--brand); color: var(--brand-ink); border-radius: 7px; padding: 6px 8px; text-align: center; font-size: 0.85rem; font-weight: 600; }
+.email { margin-top: 8px; }
+
+.summary hr { border: none; border-top: 1px solid var(--line); margin: 12px 0; }
+.total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.05rem; margin-top: 10px; }
+
+.manage form { display: flex; flex-direction: column; gap: 8px; }
+.found { margin-top: 14px; }
+.found .card { padding: 14px; border-radius: 10px; }
+
+.confirm { border-color: var(--ok); }
+.confirm.cancelled { border-color: var(--danger); }
+.confirm-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.pnr { font-size: 1.6rem; font-weight: 800; letter-spacing: 0.08em; }
+.status { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
+.status.confirmed { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+.status.cancelled { background: color-mix(in srgb, var(--danger) 15%, transparent); color: var(--danger); }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; }
+
+/* Etihad Rail concept additions */
+.brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.brand-sub { font-weight: 500; color: var(--muted); font-size: 1.1rem; }
+.badge { align-self: center; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--brand); color: var(--brand); border-radius: 99px; padding: 2px 8px; }
+.ar { font-family: 'Geeza Pro', 'Noto Naskh Arabic', 'Segoe UI', Tahoma, sans-serif; color: var(--muted); font-weight: 400; }
+.fare .from { font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+.coach-fare { font-weight: 500; font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+.seat-lines { list-style: none; padding: 0; margin: 6px 0; }
+.seat-lines li { display: flex; justify-content: space-between; padding: 3px 0; font-size: 0.95rem; }
+th.num, td.num { text-align: right; }
+.disclaimer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; text-align: center; }
+td:first-child, td.num { white-space: nowrap; }
+
+/* Inline cancel confirmation */
+.confirm-cancel { margin-top: 10px; border: 1px solid var(--danger); border-radius: 10px; padding: 12px; font-size: 0.9rem; }
+.confirm-actions { display: flex; gap: 8px; margin-top: 10px; }
+.confirm-actions button { flex: 1; }
+.notice { margin-top: 10px; font-size: 0.9rem; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--ok); color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, var(--card)); }

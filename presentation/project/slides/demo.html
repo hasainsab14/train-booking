@@ -1,0 +1,13 @@
+<section id="demo" class="accent demo" data-transition="fade">
+<p class="eyebrow">04 · Live demo · 5 minutes</p>
+<h1 class="rise">Let’s book a seat.</h1>
+<ol class="rise" style="--i:1">
+<li>Search Abu Dhabi to Dubai for tomorrow</li>
+<li>Choose the 06:30 Intercity: one Business seat and one Economy seat</li>
+<li>Enter passenger details, confirm and receive a PNR</li>
+<li>Try to book a taken seat and see the conflict handled</li>
+<li>Look up the booking and cancel it to release the seats</li>
+</ol>
+<div class="footer"><p class="foot">Concept prototype · Not affiliated with Etihad Rail</p><p class="foot pg"></p></div>
+<aside>[13:00 – 18:00] Switch to the browser. Before the session: delete backend/train.db so the seat map is empty, build the frontend, start the backend with uvicorn and open http://127.0.0.1:8000. Steps: 1) Search Abu Dhabi to Dubai for tomorrow; point out the Arabic station names, the 57-minute journey, the “from AED” fare and seats left. 2) Choose the 06:30 Intercity. Show the coach headers (First, Business, Economy) and their prices; select C2-01 (Business) and C3-01 (Economy) and watch the trip summary price each seat. 3) Enter two passengers and an email, confirm, and read out the PNR and the AED total. 4) Show the conflict: before step 3, open the same train’s seat map in a second tab. After booking in the first tab, select C2-01 in the second tab and confirm. The page explains the seat was just taken, refreshes the map and asks for another seat. 5) In Manage a booking, enter the PNR and email, then cancel; show the seats become free again. Optional: narrow the browser to phone width. Backup: use the screenshots in the docs folder if anything fails.</aside>
+</section>

@@ -1,0 +1,14 @@
+<section id="scope" class="alt">
+<p class="eyebrow">05 · Quality and design decisions</p>
+<h2>Design decisions and trade-offs</h2>
+<table class="tradeoffs rise">
+<tr class="head"><th style="width:30%">Decision</th><th style="width:35%">Why</th><th style="width:35%">What changes at scale</th></tr>
+<tr><td class="what">SQLite, locked writes, unique seat index</td><td>Zero setup; the database itself enforces one booking per seat</td><td>PostgreSQL with row locks, keeping the same unique index</td></tr>
+<tr><td class="what">Class set by coach, price stored per seat</td><td>Simple rule; past bookings keep the price paid</td><td>A fares table for promotions and dynamic pricing</td></tr>
+<tr><td class="what">PNR and email, no accounts</td><td>Fastest usable flow; a PNR alone can’t open a booking</td><td>UAE Pass sign-in and a “My trips” page</td></tr>
+<tr><td class="what">No seat hold at checkout</td><td>Simpler model; clashes get a clear message</td><td>A short seat hold, such as 10 minutes, with expiry</td></tr>
+<tr><td class="what">One page, progressive steps</td><td>Fewer drop-offs; the summary is always visible</td><td>Careful design as add-ons are introduced</td></tr>
+</table>
+<div class="footer"><p class="foot">Concept prototype · Not affiliated with Etihad Rail</p><p class="foot pg"></p></div>
+<aside>[19:30 – 21:00] Show judgement, not just features. For each decision, say what I chose, why, and what I would change at scale. SQLite with locked writes and a unique index needs no setup and puts correctness in the database; at scale, PostgreSQL with row locks keeps the same guarantee. Classes come from the coach number and each booked seat stores the price paid, so later fare changes never alter past bookings; real fare rules would need a fares table. PNR plus email avoids building accounts for a prototype; UAE Pass sign-in is the natural next step. There is no seat hold, which keeps the model simple; on busy trains a short hold with expiry would reduce clashes. And the one-page flow keeps travellers oriented, but needs care as add-ons arrive. Invite questions on any of these.</aside>
+</section>

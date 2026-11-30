@@ -1,0 +1,26 @@
+<section id="architecture">
+<p class="eyebrow">03 · How it works</p>
+<h2>A simple, proven three-tier design</h2>
+<div class="arch">
+<div class="card tier rise" style="--i:0">
+<p class="label">Frontend</p>
+<h3>React page</h3>
+<ul><li>Search, seats and checkout</li><li>Runs in any modern browser</li><li>Fast build with Vite</li></ul>
+</div>
+<x-connector class="link" head="end"></x-connector>
+<div class="card tier rise" style="--i:1">
+<p class="label">Backend</p>
+<h3>FastAPI service</h3>
+<ul><li>Checks every request</li><li>Applies the booking rules</li><li>Self-documenting API</li></ul>
+</div>
+<x-connector class="link" head="end"></x-connector>
+<div class="card tier rise" style="--i:2">
+<p class="label">Data</p>
+<h3>SQLite database</h3>
+<ul><li>Stations, trains, bookings</li><li>One booking per seat, enforced</li><li>PostgreSQL-ready for scale</li></ul>
+</div>
+</div>
+<p class="tech rise" style="--i:3">Python 3 · FastAPI · Pydantic · SQLite   |   React 18 · Vite · plain CSS</p>
+<div class="footer"><p class="foot">Concept prototype · Not affiliated with Etihad Rail</p><p class="foot pg"></p></div>
+<aside>[7:00 – 9:30] Keep this at a business level unless the audience is technical. There are three layers. The frontend is a single React page that runs in any modern browser. It talks to a backend service written in Python with FastAPI, which checks every request and applies the booking rules. The backend stores data in a database: SQLite today, which needs no separate server and is ideal for a prototype or pilot. Because the design is standard, moving to PostgreSQL for high traffic is a contained change rather than a rewrite. All technologies are mainstream, open source and well supported, so there is no lock-in and hiring is easy. In production the backend can serve the page itself, so it deploys as a single service.</aside>
+</section>

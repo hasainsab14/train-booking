@@ -1,0 +1,22 @@
+<section id="safety" class="alt">
+<p class="eyebrow">03 · How it works</p>
+<h2>No seat is ever sold twice</h2>
+<div class="split">
+<div class="layers">
+<div class="layer rise" style="--i:0"><p class="dot">1</p><div class="text"><h3>Locked check</h3><p class="desc">Each booking holds the database while it checks and saves its seats, so two bookings can’t overlap.</p></div></div>
+<div class="layer rise" style="--i:1"><p class="dot">2</p><div class="text"><h3>Database rule</h3><p class="desc">The database itself refuses a second active booking for the same seat, train and day.</p></div></div>
+<div class="layer rise" style="--i:2"><p class="dot">3</p><div class="text"><h3>Clear message</h3><p class="desc">If someone gets there first, the traveller sees which seat was lost and picks another, on the same page.</p></div></div>
+</div>
+<div class="proof rise" style="--i:3">
+<p class="label">Automated stress test</p>
+<div class="pair">
+<div class="col"><p class="big">20</p><p class="cap">customers try to book one seat at the same instant</p></div>
+<x-connector class="link" head="end"></x-connector>
+<div class="col"><p class="big">1</p><p class="cap">booking confirmed</p></div>
+</div>
+<p class="foot-note">The other 19 are told the seat is taken and choose again.</p>
+</div>
+</div>
+<div class="footer"><p class="foot">Concept prototype · Not affiliated with Etihad Rail</p><p class="foot pg"></p></div>
+<aside>[9:30 – 12:00] This is the most important technical guarantee, so slow down. The app protects against double booking in three layers. One: while a booking checks and saves its seats, it holds the database, so no other booking can slip in between. Two: as a safety net, the database has a rule that refuses a second active booking for the same seat, train and day, even if there were a bug in the application. Three: the customer experience. If someone else gets the seat first, the traveller is told exactly which seat was lost, the seat map refreshes, and they choose again without losing anything they typed. On the right is the proof: an automated test sends 20 bookings for the same seat at the same moment. Exactly one succeeds and 19 are refused cleanly. It is part of the automated test suite, so it can be run on every future change.</aside>
+</section>

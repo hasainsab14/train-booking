@@ -1,0 +1,23 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-11-26T22:40:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "Etihad Rail: One-Page Passenger Booking (Concept)",
+  "cover": "cover",
+  "order": ["cover", "agenda", "challenge", "solution", "features", "architecture", "safety", "api", "demo", "quality", "scope", "roadmap", "close"],
+  "sections": {
+    "s1": { "description": "Welcome and agenda for the 25-minute session.", "start": "cover" },
+    "s2": { "description": "The UAE network context and the assumptions behind the prototype.", "start": "challenge" },
+    "s3": { "description": "The one-page booking flow and what travellers can do.", "start": "solution" },
+    "s4": { "description": "How it works: architecture, double-booking protection and API.", "start": "architecture" },
+    "s5": { "description": "A five-minute live walkthrough of a booking from Abu Dhabi to Dubai.", "start": "demo" },
+    "s6": { "description": "How the prototype is tested, and the design decisions and trade-offs.", "start": "quality" },
+    "s7": { "description": "Path to production, summary and questions.", "start": "roadmap" }
+  },
+  "faces": {
+    "space-grotesk": { "family": "Space Grotesk", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" },
+    "inter": { "family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" }
+  },
+  "designSystems": []
+}

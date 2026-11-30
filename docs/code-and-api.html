@@ -1,0 +1,343 @@
+<title>Etihad Rail Booking API Reference</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column; a sticky in-page index on wide screens. Palette follows the booking app (charcoal, sand, deep red). */
+:root {
+  --bg: #f6f2ea;
+  --surface: #fffdf8;
+  --sunk: #ece5d8;
+  --fg: #1f1d1b;
+  --muted: #615a52;
+  --line: #ddd3c2;
+  --accent: #a6192e;
+  --get: #1d6b4a;
+  --post: #a6192e;
+  --code-bg: #2a2623;
+  --code-fg: #f1ebe2;
+  --code-dim: #b8ad9f;
+  --font-display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151413; --surface: #1f1d1b; --sunk: #2a2724; --fg: #efeae2; --muted: #aaa196;
+    --line: #38332e; --accent: #e8798a; --get: #6fcf9f; --post: #e8798a;
+    --code-bg: #0f0e0d; --code-fg: #efeae2; --code-dim: #9c9388; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151413; --surface: #1f1d1b; --sunk: #2a2724; --fg: #efeae2; --muted: #aaa196;
+  --line: #38332e; --accent: #e8798a; --get: #6fcf9f; --post: #e8798a;
+  --code-bg: #0f0e0d; --code-fg: #efeae2; --code-dim: #9c9388; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 16px/1.6 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 40px 64px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; } nav.toc { display: none; } }
+
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; font-size: 14px; }
+nav.toc p { font: 600 12px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+nav.toc a { color: var(--fg); text-decoration: none; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--accent); }
+
+main { min-width: 0; display: flex; flex-direction: column; gap: 56px; }
+header .kicker { font: 600 12px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(32px, 5vw, 46px); font-weight: 700; letter-spacing: -.02em; }
+h2 { font-size: 26px; font-weight: 700; margin-bottom: 16px; }
+h3 { font-size: 18px; font-weight: 500; margin: 24px 0 10px; }
+p { margin: 0 0 12px; max-width: 68ch; }
+.lead { font-size: 18px; color: var(--muted); margin-top: 14px; }
+.note { font-size: 13px; color: var(--muted); }
+code, pre, .mono { font-family: var(--font-mono); font-size: 13.5px; }
+:not(pre) > code { background: var(--sunk); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.facts span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--muted); background: var(--surface); }
+
+/* Request flow */
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.flow > div { padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.flow > div + div { border-left: 1px solid var(--line); }
+.flow .tier { font: 600 11px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.flow strong { font-family: var(--font-display); font-size: 18px; font-weight: 500; }
+.flow small { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+.flow .hop { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+@media (max-width: 640px) { .flow { grid-template-columns: minmax(0, 1fr); } .flow > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font: 600 12px/1.2 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--sunk); }
+td.file { white-space: nowrap; }
+
+/* Safety layers */
+.layers { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: layer; }
+.layers li { counter-increment: layer; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; align-items: start; }
+.layers li::before { content: counter(layer); width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--bg); display: grid; place-items: center; font: 700 14px/1 var(--font-display); }
+.layers b { display: block; }
+
+/* Endpoints */
+.endpoints { display: flex; flex-direction: column; gap: 14px; }
+.ep { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ep-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.verb { font: 600 12px/1 var(--font-mono); padding: 5px 8px; border-radius: 5px; border: 1px solid currentColor; }
+.verb.get { color: var(--get); }
+.verb.post { color: var(--post); }
+.path { font-family: var(--font-mono); font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.ep p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.ep dl { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 6px 12px; margin: 0; font-size: 14px; }
+.ep dt { color: var(--muted); }
+.ep dd { margin: 0; min-width: 0; }
+pre { background: var(--code-bg); color: var(--code-fg); border-radius: 8px; padding: 14px 16px; margin: 0; overflow-x: auto; line-height: 1.55; }
+pre .c { color: var(--code-dim); }
+
+.status { font-family: var(--font-mono); font-weight: 600; }
+footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+</style>
+
+<div class="wrap">
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#backend">Backend code</a></li>
+      <li><a href="#frontend">Frontend code</a></li>
+      <li><a href="#double-booking">Double-booking safety</a></li>
+      <li><a href="#data">Data model</a></li>
+      <li><a href="#api">API endpoints</a></li>
+      <li><a href="#errors">Errors</a></li>
+      <li><a href="#tests">Tests</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header id="overview">
+      <p class="kicker">Concept prototype · Code and API reference</p>
+      <h1>Etihad Rail passenger booking</h1>
+      <p class="lead">A one-page booking app: a React page talks to a FastAPI service, which keeps stations, trains and bookings in SQLite and guarantees that no seat is sold twice.</p>
+      <div class="facts">
+        <span>10 stations · 26 trains</span>
+        <span>4 coaches × 40 seats</span>
+        <span>First · Business · Economy</span>
+        <span>Prices in AED</span>
+        <span>7 automated tests</span>
+      </div>
+    </header>
+
+    <section aria-label="Request flow">
+      <div class="flow">
+        <div><span class="tier">Frontend</span><strong>React 18 page</strong><small>Search, seat map, passengers and confirmation on one screen. Built with Vite.</small><span class="hop">fetch /api/… →</span></div>
+        <div><span class="tier">Backend</span><strong>FastAPI service</strong><small>Validates every request with Pydantic and applies the booking and pricing rules.</small><span class="hop">SQL →</span></div>
+        <div><span class="tier">Data</span><strong>SQLite (WAL)</strong><small>Stations, trains, bookings and booked seats. A unique index blocks double booking.</small><span class="hop">backend/train.db</span></div>
+      </div>
+      <p class="note" style="margin-top:10px">In development, Vite proxies <code>/api</code> to port 8000. After <code>npm run build</code>, FastAPI serves the page itself, so the whole app runs as one service.</p>
+    </section>
+
+    <section id="backend">
+      <h2>Backend code</h2>
+      <p>The backend lives in <code>backend/app/</code>. The booking rules sit in their own module, separate from HTTP, so they can be tested directly and reused by another client.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>File</th><th>Responsibility</th></tr></thead>
+          <tbody>
+            <tr><td class="file"><code>db.py</code></td><td>Schema, seed data (UAE stations with Arabic names, trains), connections, and the <code>write_txn</code> helper that runs each write in <code>BEGIN IMMEDIATE</code>. Rebuilds an out-of-date database on startup using <code>PRAGMA user_version</code>.</td></tr>
+            <tr><td class="file"><code>schemas.py</code></td><td>Pydantic request and response models. Checks email and seat-number format, 1–6 passengers, and that no seat appears twice in one request.</td></tr>
+            <tr><td class="file"><code>service.py</code></td><td>Business rules: travel date window (today to 120 days ahead), seat exists on the train, class pricing per coach, create, look up and cancel bookings, random 8-character PNRs.</td></tr>
+            <tr><td class="file"><code>main.py</code></td><td>FastAPI routes, the error handler that turns <code>BookingError</code> into JSON, CORS for the dev server, and static hosting of <code>frontend/dist</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Class pricing</h3>
+      <p>Each train stores one Economy fare. A seat’s class comes from its coach, and its price is the Economy fare times the class multiplier, rounded to whole dirhams. The price is saved on each booked seat, so a later fare change never alters a past booking.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Coach</th><th>Class</th><th>Multiplier</th><th>Example on an AED 60 train</th></tr></thead>
+          <tbody>
+            <tr><td>C1</td><td>First</td><td class="mono">3.0×</td><td class="mono">AED 180</td></tr>
+            <tr><td>C2</td><td>Business</td><td class="mono">1.8×</td><td class="mono">AED 108</td></tr>
+            <tr><td>C3, C4</td><td>Economy</td><td class="mono">1.0×</td><td class="mono">AED 60</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="frontend">
+      <h2>Frontend code</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>File</th><th>Responsibility</th></tr></thead>
+          <tbody>
+            <tr><td class="file"><code>App.jsx</code></td><td>The whole page: search, train list, seat map by coach and class, passenger form and confirmation. The sidebar shows a trip summary with each seat’s price, and a Manage booking panel with lookup and an on-page cancel confirmation. On a <span class="status">409</span> it reloads the seat map and drops the seats that were lost.</td></tr>
+            <tr><td class="file"><code>api.js</code></td><td>A small <code>fetch</code> wrapper. Turns any error response into an <code>Error</code> with a readable message, the HTTP status and the clashing seats.</td></tr>
+            <tr><td class="file"><code>styles.css</code></td><td>Charcoal, sand and red palette with light and dark themes, and a responsive layout down to phone width.</td></tr>
+            <tr><td class="file"><code>vite.config.js</code></td><td>Dev server on port 5173 with <code>/api</code> proxied to the backend.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="double-booking">
+      <h2>Double-booking safety</h2>
+      <ol class="layers">
+        <li><div><b>Locked check</b>A booking takes SQLite’s write lock (<code>BEGIN IMMEDIATE</code>) before checking its seats, so no other booking can write between the check and the insert.</div></li>
+        <li><div><b>Database rule</b>A partial unique index on <code>booked_seats(train_id, travel_date, seat_no) WHERE active = 1</code> rejects a second active booking for the same seat, even if the application logic had a bug.</div></li>
+        <li><div><b>Clear conflict</b>A clash returns <span class="status">409</span> with the seats that were taken. Cancelling sets <code>active = 0</code>, which frees the seats and keeps the history.</div></li>
+      </ol>
+      <p class="note" style="margin-top:14px">Proven by a test that starts 20 threads booking the same seat: exactly one succeeds and 19 get a 409.</p>
+    </section>
+
+    <section id="data">
+      <h2>Data model</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Table</th><th>Columns</th></tr></thead>
+          <tbody>
+            <tr><td class="file"><code>stations</code></td><td class="mono">code, name, name_ar</td></tr>
+            <tr><td class="file"><code>trains</code></td><td class="mono">id, number, name, origin, destination, depart_time, duration_min, coaches, seats_per_coach, fare</td></tr>
+            <tr><td class="file"><code>bookings</code></td><td class="mono">pnr, train_id, travel_date, contact_email, total_fare, status, created_at</td></tr>
+            <tr><td class="file"><code>booked_seats</code></td><td class="mono">pnr, train_id, travel_date, seat_no, travel_class, fare, passenger_name, passenger_age, active</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:10px">Station codes (AUH, DXB, SHJ, FUJ, DHD, RWS, MRF, DHN, SIL, GWF), timetables and fares are illustrative mock data.</p>
+    </section>
+
+    <section id="api">
+      <h2>API endpoints</h2>
+      <p>All routes are under <code>/api</code> and exchange JSON. While the backend runs, interactive docs are at <code>/docs</code>.</p>
+      <div class="endpoints">
+        <article class="ep">
+          <div class="ep-head"><span class="verb get">GET</span><span class="path">/api/health</span></div>
+          <p>Liveness check.</p>
+          <dl><dt>Returns</dt><dd><code>{"status": "ok"}</code></dd></dl>
+        </article>
+
+        <article class="ep">
+          <div class="ep-head"><span class="verb get">GET</span><span class="path">/api/stations</span></div>
+          <p>All stations, sorted by English name.</p>
+          <dl><dt>Returns</dt><dd><code>[{code, name, name_ar}]</code></dd></dl>
+        </article>
+
+        <article class="ep">
+          <div class="ep-head"><span class="verb get">GET</span><span class="path">/api/trains/search</span></div>
+          <p>Direct trains on a route for one day, earliest first, with seats left.</p>
+          <dl>
+            <dt>Query</dt><dd><code>origin</code>, <code>destination</code>, <code>date</code> (YYYY-MM-DD)</dd>
+            <dt>Returns</dt><dd><code>[{id, number, name, origin, destination, depart_time, arrive_time, arrive_day_offset, duration_min, fare, total_seats, available_seats}]</code>. <code>fare</code> is the Economy (“from”) price.</dd>
+          </dl>
+<pre><span class="c"># Example</span>
+GET /api/trains/search?origin=AUH&amp;destination=DXB&amp;date=2026-12-01</pre>
+        </article>
+
+        <article class="ep">
+          <div class="ep-head"><span class="verb get">GET</span><span class="path">/api/trains/{id}/seats</span></div>
+          <p>Seat map for one train and day, grouped by coach, with each coach’s class and price.</p>
+          <dl>
+            <dt>Query</dt><dd><code>date</code> (YYYY-MM-DD)</dd>
+            <dt>Returns</dt><dd><code>{train_id, travel_date, coaches: [{coach, travel_class, fare, seats: [{seat_no, booked}]}]}</code></dd>
+          </dl>
+        </article>
+
+        <article class="ep">
+          <div class="ep-head"><span class="verb post">POST</span><span class="path">/api/bookings</span></div>
+          <p>Books 1–6 seats in one transaction and returns the booking with its PNR. Responds <span class="status">201</span>.</p>
+<pre><span class="c"># Request body</span>
+{
+  "train_id": 1,
+  "travel_date": "2026-12-01",
+  "contact_email": "traveller@example.com",
+  "passengers": [
+    { "name": "Test Rider", "age": 31, "seat_no": "C2-01" }
+  ]
+}
+
+<span class="c"># Response (abridged)</span>
+{
+  "pnr": "W4XBSWH5",
+  "status": "CONFIRMED",
+  "travel_date": "2026-12-01",
+  "total_fare": 108,
+  "passengers": [
+    { "name": "Test Rider", "age": 31, "seat_no": "C2-01",
+      "travel_class": "Business", "fare": 108 }
+  ],
+  "train": { "number": "ER101", "origin": "AUH", "destination": "DXB", … }
+}</pre>
+        </article>
+
+        <article class="ep">
+          <div class="ep-head"><span class="verb get">GET</span><span class="path">/api/bookings/{pnr}</span></div>
+          <p>Looks up a booking. The email must match the one used to book; the PNR is not case-sensitive.</p>
+          <dl>
+            <dt>Query</dt><dd><code>email</code></dd>
+            <dt>Returns</dt><dd>The booking, in the same shape as the create response.</dd>
+          </dl>
+        </article>
+
+        <article class="ep">
+          <div class="ep-head"><span class="verb post">POST</span><span class="path">/api/bookings/{pnr}/cancel</span></div>
+          <p>Cancels a booking and releases all its seats.</p>
+          <dl>
+            <dt>Body</dt><dd><code>{"contact_email": "traveller@example.com"}</code></dd>
+            <dt>Returns</dt><dd>The booking with <code>status: "CANCELLED"</code>.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section id="errors">
+      <h2>Errors</h2>
+      <p>Booking errors share one shape, so the page can show the message and highlight the seats involved.</p>
+<pre>{ "detail": { "message": "Some seats were just booked by someone else", "seats": ["C2-01"] } }</pre>
+      <div class="scroll" style="margin-top:14px">
+        <table>
+          <thead><tr><th>Status</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td class="status">404</td><td>Unknown train, or the PNR and email don’t match. Both cases give the same message, so nobody can test whether a PNR exists.</td></tr>
+            <tr><td class="status">409</td><td>A seat was just booked by someone else, or the booking is already cancelled.</td></tr>
+            <tr><td class="status">422</td><td>Invalid input: past date or beyond 120 days, same origin and destination, a seat that doesn’t exist, a duplicate seat, more than 6 passengers, or a malformed email. Pydantic validation errors use FastAPI’s standard list format.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tests">
+      <h2>Tests</h2>
+      <p>Seven tests in <code>backend/tests/test_api.py</code>, all passing. Each runs against a fresh temporary database.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Test</th><th>Covers</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">stations_and_search</td><td>Station list and a basic search</td></tr>
+            <tr><td class="mono">search_rejects_past_date_and_same_station</td><td>Date and route validation</td></tr>
+            <tr><td class="mono">book_lookup_and_cancel_flow</td><td>Book, conflict, lookup by email, cancel, re-book the freed seat</td></tr>
+            <tr><td class="mono">validation_errors</td><td>Duplicate seat, unknown seat, too many passengers, bad email, unknown train</td></tr>
+            <tr><td class="mono">concurrent_bookings_never_double_book</td><td>20 threads race for one seat; exactly one wins</td></tr>
+            <tr><td class="mono">travel_classes_are_priced_per_coach</td><td>Class labels, multipliers and per-seat totals</td></tr>
+            <tr><td class="mono">stations_have_arabic_names</td><td>Arabic names returned by the API</td></tr>
+          </tbody>
+        </table>
+      </div>
+<pre style="margin-top:14px"><span class="c"># Run from backend/ with the virtual environment active</span>
+pytest -q</pre>
+    </section>
+
+    <footer>Concept prototype. Not affiliated with Etihad Rail. Stations, timetables and fares are illustrative. Prepared by Hasain Sab, 30 November 2026.</footer>
+  </main>
+</div>
